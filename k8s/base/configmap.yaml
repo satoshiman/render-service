@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: render-config
+  namespace: render
+data:
+  NODE_ENV: "production"
+  LOG_LEVEL: "info"
+  PORT: "3000"
+  MINIO_ENDPOINT: "minio"
+  MINIO_PORT: "9000"
+  MINIO_PUBLIC_URL: "http://render.local/images"
+  DB_HOST_RW: "render-pg-rw" # CloudNativePG read-write service
+  DB_HOST_RO: "render-pg-r" # CloudNativePG read-only service
+  DB_PORT: "5432"
+  DB_NAME: "renderdb"
+  REDIS_URL: "redis://redis:6379"

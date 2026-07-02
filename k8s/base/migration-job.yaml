@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migration
+  namespace: render
+spec:
+  template:
+    spec:
+      containers:
+        - name: migrate
+          image: postgres:16-alpine
+          command:
+            - psql
+            - -h
+            - render-pg-rw # <- chú ý chỗ này nhé
+            - -U
+            - renderuser
+            - -d
+            - renderdb
+            - -f
+            - /migrations/001_create_jobs.sql
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: render-pg-credentials
+                  key: password
+          volumeMounts:
+            - name: migrations
+              mountPath: /migrations
+      volumes:
+        - name: migrations
+          configMap:
+            name: migration-scripts
+      restartPolicy: Never
+  backoffLimit: 3

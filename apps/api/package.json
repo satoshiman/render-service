@@ -1,0 +1,9 @@
+{
+    "name": "api",
+    "version": "1.0.0",
+    "main": "src/index.js",
+    "dependencies": {
+        "@render-service/shared": "file:../../packages/shared",
+        "express": "^4.22.2"
+    }
+}

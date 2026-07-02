@@ -1,0 +1,34 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: render-pg
+  namespace: render
+spec:
+  instances: 2 # 1 Primary + 1 Replica
+
+  postgresql:
+    parameters:
+      max_connections: "100"
+      shared_buffers: "256MB"
+
+  bootstrap:
+    initdb:
+      database: renderdb
+      owner: renderuser
+      secret:
+        name: render-pg-credentials
+
+  storage:
+    size: 5Gi
+    storageClass: csi-hostpath-sc
+
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+  monitoring:
+    enablePodMonitor: true
